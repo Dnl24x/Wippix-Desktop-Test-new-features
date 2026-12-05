@@ -1,0 +1,199 @@
+/* Wippix Desktop 0.3.0 — right-edge desktop, lock-screen and optical-glass refinement. */
+
+/* Desktop shortcuts live on the right edge. Built-ins bookend the stack. */
+.desktop-icons > .desktop-icon{left:auto;right:18px}
+.desktop-icons > .desktop-icon#recycleBin{top:18px;right:18px;left:auto}
+.desktop-icons > .desktop-icon[data-open="Files"]{top:auto;bottom:18px;right:18px;left:auto}
+.desktop-icons > .desktop-icon.pinned-desktop-app{right:auto}
+.desktop-icons > .desktop-folder-icon{right:auto}
+
+/* Real file-type glyphs: familiar folder, document, image, audio, video, PDF and code symbols. */
+.finder-folder-icon{display:grid;place-items:center;width:58px;height:54px}
+.finder-folder-icon svg{width:49px;height:44px;filter:drop-shadow(0 5px 8px rgba(0,0,0,.24))}
+.finder-folder-icon .finder-type-icon{width:43px;height:43px;fill:none;stroke:#d9eaff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 3px 7px rgba(0,0,0,.25))}
+.finder-icon-document .finder-type-icon,.finder-icon-code .finder-type-icon{stroke:#e8f2ff}
+.finder-icon-image .finder-type-icon{stroke:#8de2c4}
+.finder-icon-audio .finder-type-icon{stroke:#d9b5ff;stroke-width:3.2}
+.finder-icon-video .finder-type-icon{stroke:#ffc58b}
+.finder-icon-pdf .finder-type-icon{stroke:#ffaaa8}
+.finder-icon-document .finder-type-icon path:first-child,.finder-icon-pdf .finder-type-icon path:first-child{fill:rgba(230,241,255,.12)}
+.finder-icon-image .finder-type-icon rect{fill:rgba(104,213,175,.12)}
+.finder-icon-video .finder-type-icon rect{fill:rgba(255,185,120,.12)}
+.finder-folder.finder-file .finder-folder-icon{border-radius:14px;background:radial-gradient(ellipse at 50% 10%,rgba(255,255,255,.12),transparent 75%)}
+.finder-folder span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* App windows use the live optical canvas plus a clear, refractive surface. */
+#appWindowBackdrop .app-window.comet-liquid-window{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  background:
+    radial-gradient(115% 75% at 8% -5%,rgba(255,255,255,.16),transparent 54%),
+    radial-gradient(85% 65% at 100% 100%,rgba(185,220,255,.045),transparent 65%),
+    rgba(224,239,255,.075)!important;
+  border:1px solid rgba(240,249,255,.42)!important;
+  border-radius:26px!important;
+  box-shadow:
+    0 28px 90px rgba(0,8,24,.34),
+    0 3px 12px rgba(0,0,0,.13),
+    inset 0 1.5px 0 rgba(255,255,255,.68),
+    inset 1px 0 0 rgba(255,255,255,.22),
+    inset -1px 0 0 rgba(180,220,255,.18),
+    inset 0 -1.5px 0 rgba(0,0,0,.2)!important;
+  -webkit-backdrop-filter:url(#cometWindowLens) blur(4px) saturate(195%) contrast(1.12)!important;
+  backdrop-filter:url(#cometWindowLens) blur(4px) saturate(195%) contrast(1.12)!important;
+}
+#appWindowBackdrop .app-window.comet-liquid-window::before{
+  content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;
+  background:
+    linear-gradient(112deg,rgba(255,255,255,.30),transparent 17%,transparent 66%,rgba(205,231,255,.13)),
+    radial-gradient(125% 55% at 50% -12%,rgba(255,255,255,.18),transparent 72%),
+    linear-gradient(180deg,rgba(255,255,255,.07),transparent 28%,transparent 78%,rgba(5,15,30,.09));
+  opacity:.92;mix-blend-mode:screen;
+}
+#appWindowBackdrop .app-window.comet-liquid-window::after{
+  content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.56),
+    inset 1px 0 0 rgba(255,255,255,.17),
+    inset -1px 0 0 rgba(191,224,255,.16),
+    inset 0 -1.5px 0 rgba(0,0,0,.20),
+    inset 0 0 0 1px rgba(255,255,255,.045);
+}
+#appWindowBackdrop .app-window.comet-liquid-window>canvas.comet-optical-glass{
+  position:absolute!important;inset:0!important;z-index:0!important;width:100%!important;height:100%!important;
+  display:block!important;pointer-events:none!important;opacity:.94;mix-blend-mode:screen;
+}
+#appWindowBackdrop .app-window.comet-liquid-window>.app-window-header,
+#appWindowBackdrop .app-window.comet-liquid-window>.app-window-content{position:relative!important;z-index:1!important;background:transparent!important}
+#appWindowBackdrop .app-window.comet-liquid-window>.app-window-header{
+  border-bottom:1px solid rgba(255,255,255,.24)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 1px 0 rgba(0,0,0,.04);
+}
+#appWindowBackdrop .app-window.comet-liquid-window>.app-window-content{
+  background:linear-gradient(145deg,rgba(255,255,255,.025),transparent 42%,rgba(255,255,255,.018))!important;
+}
+#appWindowBackdrop .app-window.comet-liquid-window .finder-sidebar,
+#appWindowBackdrop .app-window.comet-liquid-window .finder-folder,
+#appWindowBackdrop .app-window.comet-liquid-window .finder-toolbar{
+  -webkit-backdrop-filter:blur(9px) saturate(155%)!important;
+  backdrop-filter:blur(9px) saturate(155%)!important;
+}
+
+/* Lock screen: cinematic depth, cleaner hierarchy and tunable glass. */
+.lock-screen{--lock-glass-strength:.82;--lock-wallpaper-dim:.18}
+.lock-screen::before{
+  background:
+    linear-gradient(180deg,rgba(2,8,20,.10),transparent 32%,rgba(2,8,20,.24)),
+    rgba(3,8,20,var(--lock-wallpaper-dim,.18))!important;
+}
+.lock-screen-wallpaper{transform:scale(1.025);transition:transform 1.2s cubic-bezier(.2,.8,.2,1),filter .5s ease}
+.lock-screen-wallpaper::after{
+  content:"";position:absolute;inset:-18%;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 18% 28%,rgba(74,186,255,.24),transparent 35%),
+    radial-gradient(ellipse at 78% 72%,rgba(141,112,255,.20),transparent 38%),
+    radial-gradient(ellipse at 52% 5%,rgba(255,255,255,.12),transparent 28%);
+  filter:blur(24px);animation:lock-aurora-drift 18s ease-in-out infinite alternate;
+}
+@keyframes lock-aurora-drift{from{transform:translate3d(-2%,1%,0) scale(.98)}to{transform:translate3d(2%,-1.5%,0) scale(1.06)}}
+.lock-screen.is-visible .lock-screen-wallpaper{transform:scale(1)}
+.lock-screen.is-visible:not(.lock-animations-off) .lock-screen-top{animation:lock-header-arrive .65s cubic-bezier(.16,1,.3,1) both}
+.lock-screen.is-visible:not(.lock-animations-off) .lock-clock-block{animation:lock-clock-arrive .9s cubic-bezier(.16,1,.3,1) .08s both}
+.lock-screen.is-visible:not(.lock-animations-off) .lock-widgets{animation:lock-cards-arrive .7s cubic-bezier(.16,1,.3,1) .2s both}
+.lock-screen.is-visible:not(.lock-animations-off) .lock-account-area{animation:lock-cards-arrive .7s cubic-bezier(.16,1,.3,1) .28s both}
+.lock-screen.is-visible:not(.lock-animations-off) .lock-notifications{animation:lock-cards-arrive .7s cubic-bezier(.16,1,.3,1) .34s both}
+.lock-screen.is-visible:not(.lock-animations-off) .lock-screen-footer{animation:lock-header-arrive .6s ease .16s both}
+@keyframes lock-header-arrive{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes lock-clock-arrive{from{opacity:0;transform:translateY(22px) scale(.97);filter:blur(9px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes lock-cards-arrive{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.lock-screen-top{position:relative;overflow:hidden;min-height:62px;border-color:rgba(255,255,255,.34);background:linear-gradient(115deg,rgba(255,255,255,.18),rgba(255,255,255,.035) 45%,rgba(150,205,255,.08)),rgba(15,28,48,calc(var(--lock-glass-strength,.82)*.24))!important}
+.lock-widget,.lock-account,.lock-notification,.lock-quick-bar button,.lock-screen-footer button{
+  background:
+    radial-gradient(130% 180% at 12% -35%,rgba(255,255,255,calc(var(--lock-glass-strength,.82)*.36)),transparent 52%),
+    linear-gradient(145deg,rgba(255,255,255,calc(var(--lock-glass-strength,.82)*.20)),rgba(255,255,255,.025) 48%,rgba(120,185,255,.075)),
+    rgba(15,28,47,calc(var(--lock-glass-strength,.82)*.30))!important;
+  border-color:rgba(255,255,255,calc(var(--lock-glass-strength,.82)*.42))!important;
+  -webkit-backdrop-filter:blur(26px) saturate(195%) contrast(1.08)!important;
+  backdrop-filter:blur(26px) saturate(195%) contrast(1.08)!important;
+  box-shadow:0 16px 40px rgba(0,0,0,.23),inset 0 1.3px 0 rgba(255,255,255,.54),inset 0 -1px 0 rgba(0,0,0,.17),inset 1px 0 0 rgba(255,255,255,.12)!important;
+}
+.lock-clock-style-classic .lock-time{font-family:"DM Sans",sans-serif;font-weight:400;letter-spacing:-.045em;text-shadow:0 8px 28px rgba(0,0,0,.3)}
+.lock-clock-style-soft .lock-time{font-family:Manrope,sans-serif;font-weight:500;letter-spacing:-.075em;text-shadow:0 10px 42px rgba(0,0,0,.28),0 0 38px rgba(195,224,255,.10)}
+.lock-clock-style-outline .lock-time{color:transparent;-webkit-text-stroke:1.35px rgba(255,255,255,.92);text-shadow:0 0 24px rgba(173,216,255,.18);font-weight:600}
+.lock-screen .lock-greeting{letter-spacing:.02em;text-shadow:0 3px 16px rgba(0,0,0,.28)}
+.lock-screen-footer button{width:46px;height:46px;display:grid;place-items:center;font-size:17px}
+.lock-customize-panel{border-color:rgba(255,255,255,.48);background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(255,255,255,.055) 45%,rgba(130,190,255,.10)),rgba(12,27,50,.72);box-shadow:0 28px 90px rgba(0,0,0,.42),inset 0 1px 1px rgba(255,255,255,.62),inset 0 -1px 0 rgba(0,0,0,.16)}
+.lock-customize-section label>span{min-width:0}
+.lock-customize-section select,.lock-customize-section input[type="range"]{max-width:48%;accent-color:#b8dcff}
+.lock-customize-section select{padding:8px 10px;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:rgba(255,255,255,.12);color:#fff}
+.lock-customize-section select option{color:#15263b}
+.lock-customize-section input[type="range"]{width:44%}
+.lock-screen.lock-animations-off .lock-screen-wallpaper::after{animation:none}
+.lock-screen.lock-animations-off .lock-clock-block,.lock-screen.lock-animations-off .lock-widgets,.lock-screen.lock-animations-off .lock-account-area,.lock-screen.lock-animations-off .lock-notifications,.lock-screen.lock-animations-off .lock-screen-top,.lock-screen.lock-animations-off .lock-screen-footer{animation:none!important}
+
+/* Soft tactile feedback and a shared motion curve. */
+.wippix-refinement-wave button,.wippix-refinement-wave [role="button"]{transition:transform .18s cubic-bezier(.2,.8,.2,1),background-color .2s ease,border-color .2s ease,box-shadow .2s ease}
+.wippix-refinement-wave button:active,.wippix-refinement-wave [role="button"]:active{transform:scale(.975)}
+@media(max-width:700px){
+  .desktop-icons>.desktop-icon#recycleBin{top:12px;right:10px}
+  .desktop-icons>.desktop-icon[data-open="Files"]{right:10px;bottom:88px}
+  .lock-screen-top{width:calc(100% - 24px);margin:10px 12px 0;padding:8px 12px}
+  .lock-customize-panel{right:10px;top:70px;max-height:calc(100dvh - 145px);width:min(360px,calc(100vw - 20px))}
+  .lock-customize-section select,.lock-customize-section input[type="range"]{max-width:100%;width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .lock-screen-wallpaper::after{animation:none!important}
+  .lock-screen.is-visible:not(.lock-animations-off) .lock-screen-top,.lock-screen.is-visible:not(.lock-animations-off) .lock-clock-block,.lock-screen.is-visible:not(.lock-animations-off) .lock-widgets,.lock-screen.is-visible:not(.lock-animations-off) .lock-account-area,.lock-screen.is-visible:not(.lock-animations-off) .lock-notifications,.lock-screen.is-visible:not(.lock-animations-off) .lock-screen-footer{animation:none!important}
+}
+
+/* Version reveal: one-time cinematic transition into the new release notes. */
+.wippix-release-intro{position:fixed;inset:0;z-index:31000;display:grid;place-items:center;overflow:hidden;padding:24px;background:radial-gradient(ellipse at 50% 42%,rgba(69,130,205,.30),transparent 38%),radial-gradient(ellipse at 18% 90%,rgba(77,111,198,.18),transparent 45%),#07101e;color:#f4f8ff;opacity:0;transition:opacity .5s ease}
+.wippix-release-intro::before,.wippix-release-intro::after{content:"";position:absolute;width:min(70vw,650px);aspect-ratio:1;border:1px solid rgba(200,229,255,.12);border-radius:50%;box-shadow:0 0 90px rgba(116,181,255,.10),inset 0 0 90px rgba(116,181,255,.08);animation:release-orbit 7s linear infinite}
+.wippix-release-intro::after{width:min(88vw,850px);animation-duration:11s;animation-direction:reverse;opacity:.5}
+.wippix-release-intro.is-visible{opacity:1}
+.wippix-release-intro.is-leaving{opacity:0;transform:scale(1.035);filter:blur(8px);transition:opacity .5s ease,transform .5s ease,filter .5s ease}
+.wippix-release-intro-core{position:relative;z-index:1;display:grid;justify-items:center;gap:14px;text-align:center;transform:translateY(18px) scale(.97);opacity:0;transition:transform .8s cubic-bezier(.16,1,.3,1),opacity .65s ease}
+.wippix-release-intro.is-visible .wippix-release-intro-core{transform:translateY(0) scale(1);opacity:1}
+.wippix-release-orb{position:relative;display:grid;place-items:center;width:86px;height:86px;border:1px solid rgba(228,243,255,.64);border-radius:27px;background:linear-gradient(145deg,rgba(255,255,255,.36),rgba(255,255,255,.045) 55%,rgba(104,169,240,.12)),rgba(19,42,70,.30);box-shadow:0 0 70px rgba(113,177,255,.25),inset 0 1.5px 0 rgba(255,255,255,.72),inset 0 -1px 0 rgba(0,0,0,.2);backdrop-filter:blur(22px) saturate(180%);animation:release-orb-float 2.6s ease-in-out infinite}
+.wippix-release-orb span{font:800 38px Manrope,sans-serif;letter-spacing:-.1em;text-shadow:0 4px 18px rgba(130,190,255,.48)}
+.wippix-release-orb i{position:absolute;inset:-9px;border:1px solid rgba(210,234,255,.22);border-radius:32px;animation:release-orb-ring 2.6s ease-out infinite}
+.wippix-release-intro-core>p{margin:8px 0 0;color:rgba(220,236,255,.62);font-size:10px;font-weight:750;letter-spacing:.28em}
+.wippix-release-intro-core h1{margin:0;font:500 clamp(25px,4vw,42px) Manrope,sans-serif;letter-spacing:-.055em}
+.wippix-release-intro-core h1 strong{display:block;margin-top:5px;font-weight:800;background:linear-gradient(100deg,#fff,#b9dcff 45%,#f5fbff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.wippix-release-progress{width:min(260px,65vw);height:2px;margin-top:14px;overflow:hidden;border-radius:9px;background:rgba(255,255,255,.12)}
+.wippix-release-progress span{display:block;width:100%;height:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#7cbcff,#fff);box-shadow:0 0 14px rgba(143,198,255,.9)}
+.wippix-release-intro.is-visible .wippix-release-progress span{animation:release-progress 2.2s ease-in-out forwards}
+.wippix-release-intro-core>small{color:rgba(218,234,252,.48);font-size:10px;letter-spacing:.04em}
+@keyframes release-orbit{to{transform:rotate(360deg)}}
+@keyframes release-orb-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes release-orb-ring{0%{transform:scale(.92);opacity:.6}100%{transform:scale(1.2);opacity:0}}
+@keyframes release-progress{0%{transform:scaleX(0)}70%{transform:scaleX(.82)}100%{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.wippix-release-intro::before,.wippix-release-intro::after,.wippix-release-orb,.wippix-release-orb i,.wippix-release-intro.is-visible .wippix-release-progress span{animation:none!important}.wippix-release-intro-core{opacity:1;transform:none}}
+
+/* Files view controls and compact professional list mode. */
+.finder-sort-control{display:flex;align-items:center;gap:5px;color:rgba(235,244,255,.62);font-size:10px;white-space:nowrap}
+.finder-sort-control select{min-width:74px;padding:7px 8px;border:1px solid rgba(255,255,255,.18);border-radius:9px;background:rgba(255,255,255,.10);color:#f4f8ff;font-size:10px}
+.finder-sort-control select option{color:#17263a}
+.finder-view-toggle{display:grid;place-items:center;width:31px;height:31px;flex:0 0 31px;border:1px solid rgba(255,255,255,.18);border-radius:9px;background:rgba(255,255,255,.09);color:#f3f8ff;cursor:pointer}
+.finder-view-toggle svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.finder-items-list{display:flex;flex-direction:column;gap:3px;padding:4px}
+.finder-items-list .finder-folder{min-height:52px;flex-direction:row;justify-content:flex-start;gap:13px;padding:5px 12px;border:1px solid transparent;border-radius:10px;text-align:left}
+.finder-items-list .finder-folder-icon{width:38px;height:38px;flex:0 0 38px}
+.finder-items-list .finder-folder-icon svg,.finder-items-list .finder-folder-icon .finder-type-icon{width:34px;height:34px}
+.finder-items-list .finder-folder>span:last-child{flex:1;max-width:none;text-align:left}
+.finder-items-list .finder-folder::after{content:attr(data-files-file);display:none}
+.finder-toolbar .finder-search{min-width:100px;flex:1}
+@media(max-width:700px){.finder-sort-control>span{display:none}.finder-toolbar{flex-wrap:wrap}.finder-toolbar .finder-search{min-width:100px;flex-basis:40%}.finder-sort-control select{min-width:68px}}
+
+.lock-screen-footer button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 4px rgba(190,220,255,.18))}
+
+.finder-toolbar{display:grid;grid-template-columns:30px minmax(0,1fr) auto 32px;grid-template-areas:"back crumbs sort view" "search search newfolder newfile";gap:6px;align-items:center}
+.finder-toolbar [data-files-back]{grid-area:back}
+.finder-toolbar .finder-breadcrumbs{grid-area:crumbs}
+.finder-toolbar .finder-search{grid-area:search;width:100%;min-width:0}
+.finder-toolbar .finder-sort-control{grid-area:sort}
+.finder-toolbar .finder-view-toggle{grid-area:view}
+.finder-toolbar .finder-new-folder{grid-area:newfolder}
+.finder-toolbar .finder-new-file{grid-area:newfile;white-space:nowrap}
+.finder-toolbar .finder-new-folder,.finder-toolbar .finder-new-file{padding:7px 8px;font-size:10px}
+@media(max-width:420px){.finder-toolbar{grid-template-columns:28px minmax(0,1fr) 72px 30px}.finder-toolbar .finder-new-folder,.finder-toolbar .finder-new-file{font-size:9px;padding-inline:5px}}

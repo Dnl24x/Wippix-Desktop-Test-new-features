@@ -1,0 +1,339 @@
+[
+  {
+    "version": "0.5.1",
+    "date": "2026-12-04",
+    "sections": [
+      {
+        "title": "Lock Screen — real visual rebuild",
+        "items": [
+          "Rebuilt the actual lock-screen clock as a clear, layered Liquid Glass surface with visible edge reflections, depth and a redesigned layout",
+          "Connected clock font, weight, spacing, colour, opacity, alignment, date visibility, greeting visibility, size and time format to the live lock-screen renderer",
+          "Widget visibility, individual cards, custom glance cards, notifications, account switcher, connectivity bar, wallpaper dimming, glass strength and animations now apply immediately and persist",
+          "Lock-screen settings are re-applied when the screen opens and when the personalisation panel is reopened"
+        ]
+      },
+      {
+        "title": "System-wide Liquid Glass",
+        "items": [
+          "Refined the visible material on Control Centre, app windows, context menus, widget cards, notifications and settings cards",
+          "Kept the material optically clear with restrained blur, brighter edge highlights and layered reflections"
+        ]
+      },
+      {
+        "title": "Widget Studio and desktop",
+        "items": [
+          "Kept saved named widget layouts, loading, sizing and grid snapping from the 0.5.0 work",
+          "Kept desktop icon snapping, folders, renaming and context actions"
+        ]
+      },
+      {
+        "title": "Stability and updates",
+        "items": [
+          "Added a single live preference bridge so lock-screen settings cannot silently update storage without updating the rendered screen",
+          "Aligned the installed version, release manifest and What's New catalogue at 0.5.1"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.5.0",
+    "date": "2026-12-04",
+    "sections": [
+      {
+        "title": "Widget Studio",
+        "items": [
+          "Added saved named layouts that can be loaded again after restart",
+          "Restored custom widget width and height when saved widgets are rendered",
+          "Added optional grid snapping for widget positioning and resizing",
+          "Kept add, remove, drag, resize and widget-specific editing in the same Studio workflow"
+        ]
+      },
+      {
+        "title": "Desktop customisation",
+        "items": [
+          "Added an icon-snapping toggle to the desktop right-click menu",
+          "Kept icon dragging bounded to the desktop layer and persisted the final snapped position",
+          "Preserved existing desktop folders, rename actions and app pinning context menus"
+        ]
+      },
+      {
+        "title": "Lock Screen Studio",
+        "items": [
+          "Added up to six custom text glance cards with saved titles and content",
+          "Kept existing notification visibility, expand and clear controls and the animated unlock transition",
+          "Refined the lock-screen time with a clearer layered glass treatment and edge reflections"
+        ]
+      },
+      {
+        "title": "Control Centre and Liquid Glass",
+        "items": [
+          "Brightness and sound sliders now restore their saved values on startup",
+          "Brightness applies to the desktop wallpaper and sound updates media volume in the prototype",
+          "Refined the glass material across menus, panels, widget editors, notifications and lock-screen cards",
+          "Wi-Fi and Bluetooth remain synchronised simulated desktop states, not hardware radio controls"
+        ]
+      },
+      {
+        "title": "Updates",
+        "items": [
+          "Advanced the installed version to Wippix 0.5.0 and aligned the release manifest and catalogue",
+          "New update menu wording now opens the GitHub Releases page instead of claiming a downloadable installer exists",
+          "Preserved earlier release history and the What's New catalogue"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.4.5",
+    "date": "2026-12-04",
+    "sections": [
+      {
+        "title": "0.4.0 and 0.4.1 experience restored",
+        "items": [
+          "Restored the expanded lock-screen clock styles and full 65–180% clock scaling without the base system resetting them",
+          "Clock font, weight, spacing, colour, opacity, alignment, date and greeting controls now preview immediately and persist",
+          "Moved the Desktop Customisation Studio into Desktop & Dock instead of leaving it in the wrong Settings category",
+          "Improved Widget Tray scrolling, focus, drag feedback and hover response",
+          "Unified optical Liquid Glass surface treatment across Settings, Control Centre, widgets, notifications and lock-screen cards",
+          "Reworked desktop-icon dragging to stay within the actual icon layer and commit the displayed position without release-time snapping",
+          "Refined Files toolbar, navigation, folder cards and mobile layout"
+        ]
+      },
+      {
+        "title": "Stability and compatibility",
+        "items": [
+          "Kept the working Settings rebuild and added safer drag-state cleanup",
+          "Refreshed the experience asset cache versions and repaired the release catalogue structure"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.4.4",
+    "date": "2026-12-04",
+    "sections": [
+      {
+        "title": "Settings rebuilt",
+        "items": [
+          "Rebuilt Settings assembly so every category and its controls are inserted into the live dialog before their controls initialise",
+          "Restored Appearance, Desktop & Dock, Lock Screen, Widgets, Control Centre and About Wippix categories",
+          "Added a stable desktop and mobile layout with independent scrolling and working category navigation",
+          "Added an About this build panel with the installed version"
+        ]
+      },
+      {
+        "title": "Release notes restored",
+        "items": [
+          "Version announcements are no longer marked as seen until the release notes have actually opened",
+          "Release and development notes now show the Wippix version alongside the build identifier",
+          "Updated the installed version and refreshed the Settings and update-system assets"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.4.3",
+    "date": "2026-12-04",
+    "sections": [
+      {
+        "title": "Settings restored",
+        "items": [
+          "Fixed the redesigned Settings workspace collapsing and hiding its categories and controls",
+          "Gave Settings a defined responsive height with independent scrolling on desktop and mobile",
+          "Protected the Lock Screen Studio and Widget Tray enhancements so optional initialisation errors do not interrupt the rest of the experience"
+        ]
+      },
+      {
+        "title": "Experience assets refreshed",
+        "items": [
+          "Refreshed cache versions for the 0.4.0 and 0.4.1 settings, widget, desktop, lock-screen and Liquid Glass assets"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.4.2",
+    "date": "2026-12-04",
+    "sections": [
+      {
+        "title": "Startup reliability",
+        "items": [
+          "Fixed a startup failure that could leave the desktop hidden after the boot animation",
+          "Added a recovery path that opens the lock screen if its normal initialisation fails",
+          "Made the lock screen resilient to invalid saved preferences and optional control errors",
+          "Ensured the startup visibility guard is always released, even when setup or lock-screen startup encounters an error"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.4.1",
+    "date": "2026-12-04",
+    "sections": [
+      {
+        "title": "Lock Screen Studio refinement",
+        "items": [
+          "Fixed clock size scaling so the size control changes the actual displayed time",
+          "Improved Liquid Glass clock reflections, edge definition, contrast and layering",
+          "Hardened clock style selection and saved preference synchronisation",
+          "Improved small-screen clock sizing and spacing"
+        ]
+      },
+      {
+        "title": "Settings and interaction polish",
+        "items": [
+          "Improved settings control synchronisation and keyboard focus visibility",
+          "Refined settings content scrolling and mobile layout behaviour",
+          "Improved widget tray focus and drag-state feedback"
+        ]
+      },
+      {
+        "title": "Stability",
+        "items": [
+          "Hardened saved clock preference validation and option handling",
+          "Updated release metadata and cache-busted the refinement assets"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.4.0",
+    "date": "2026-12-04",
+    "sections": [
+      {
+        "title": "Settings & personalisation",
+        "items": [
+          "Settings reorganised into clear categories for Appearance, Desktop & Dock, Lock Screen, Widgets, Control Centre and About",
+          "Desktop text controls let you hide the welcome block, replace it with custom text, add a second line, and adjust font, size, colour, alignment and position",
+          "Settings now includes direct access to Widget Studio and Control Centre"
+        ]
+      },
+      {
+        "title": "Lock Screen Studio 2.0",
+        "items": [
+          "Expanded clock design controls for font, weight, letter spacing, colour, opacity and alignment",
+          "New Liquid Glass and Minimal clock appearances alongside Soft Glass, Classic and Outline",
+          "Independent visibility controls for the date and greeting",
+          "Expanded clock sizing and saved preferences across reloads"
+        ]
+      },
+      {
+        "title": "Widgets & desktop",
+        "items": [
+          "Refined widget tray scrolling, drag feedback, hover response and focus states",
+          "Improved widget library access directly from Settings",
+          "Refined desktop text layout and responsive settings navigation"
+        ]
+      },
+      {
+        "title": "Control Centre & Liquid Glass",
+        "items": [
+          "Refined Control Centre surface depth, borders and interaction feedback",
+          "More consistent translucent notification cards",
+          "Unified glass styling across the redesigned Settings experience and lock-screen clock"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.3.0",
+    "date": "2026-12-04",
+    "sections": [
+      {
+        "title": "Desktop layout",
+        "items": [
+          "Arrange Icons now aligns the desktop shortcut column along the right edge",
+          "Recycling Bin is arranged first at the top and Files last at the bottom",
+          "New pinned apps and folders join the right-side icon layout"
+        ]
+      },
+      {
+        "title": "Lock Screen Studio",
+        "items": [
+          "Refined animated lock-screen entrance and ambient aurora movement",
+          "New Soft Glass, Classic and Outline clock styles",
+          "Wallpaper dimming and Liquid Glass intensity controls",
+          "Optional account switcher and connectivity status bar",
+          "Existing wallpaper, greeting, widget, notification, depth and motion controls remain available"
+        ]
+      },
+      {
+        "title": "Liquid Glass & Files",
+        "items": [
+          "Clearer app-window material with a live optical lens, brighter edge refraction and layered bevels",
+          "Files now uses recognisable icons for folders, documents, images, audio, video, PDFs and code files",
+          "Files grid and list layouts with sorting by name or file type"
+        ]
+      },
+      {
+        "title": "System experience",
+        "items": [
+          "Consistent subtle sounds for interactive controls, with the existing sound setting and volume respected",
+          "Cinematic Update to Wippix 0.3.0 introduction that transitions directly into release notes",
+          "Refined control feedback and lock-screen motion"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.2.0",
+    "date": "2026-12-04",
+    "sections": [
+      {
+        "title": "Desktop & workspaces",
+        "items": [
+          "Virtual desktops with independent shortcut layouts",
+          "Vertical Arrange Icons, hide/show all shortcuts, and persistent icon unpinning",
+          "New folders appear as Unnamed Folder and can be renamed directly from the desktop",
+          "Liquid Glass lenses on built-in and newly pinned app icons",
+          "Context menus with matching vector icons"
+        ]
+      },
+      {
+        "title": "Personalisation & windows",
+        "items": [
+          "Customisation Studio for dock size and placement, icon spacing and glass clarity",
+          "Quick window snap layouts for left, right, full screen and restore",
+          "Dock position adapts to mobile screens"
+        ]
+      },
+      {
+        "title": "Apps, widgets & system",
+        "items": [
+          "Searchable App Library with categories and favourites",
+          "Widget Studio themes: Liquid Glass, Midnight and Clear",
+          "Control Centre Night Light and Do Not Disturb toggles",
+          "Notification quiet mode and consistent motion across panels"
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.1.0",
+    "date": "2026-12-04",
+    "sections": [
+      {
+        "title": "Desktop foundations",
+        "items": [
+          "Liquid Glass desktop prototype",
+          "Dock, desktop shortcuts, folders and widget tray",
+          "Lock screen personalisation and local settings"
+        ]
+      },
+      {
+        "title": "Apps & productivity",
+        "items": [
+          "Files, Notes, Gallery, Music and Browser prototype apps",
+          "Draggable desktop widgets and saved layouts"
+        ]
+      },
+      {
+        "title": "Coming with the Windows skin",
+        "items": [
+          "Connected release downloads and installation",
+          "Native Windows integration, recovery and uninstall support"
+        ]
+      }
+    ]
+  }
+]

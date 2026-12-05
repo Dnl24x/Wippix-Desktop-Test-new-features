@@ -1,0 +1,1742 @@
+/* Hidden on desktop; exposed by the mobile layout only. */
+.mobile-widgets-trigger { display: none; }
+
+/* Wippix responsive mobile layout.
+   Loaded last and scoped to the automatically detected mobile/touch layout. */
+body[data-device="mobile"] {
+  min-height: 100%;
+  overflow: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+body[data-device="mobile"] .topbar {
+  top: max(7px, env(safe-area-inset-top));
+  left: max(8px, env(safe-area-inset-left));
+  right: max(8px, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+body[data-device="mobile"] .topbar > .date-island,
+body[data-device="mobile"] .network-status-island {
+  display: none !important;
+}
+
+body[data-device="mobile"] .top-cluster {
+  min-width: 0;
+  gap: 4px;
+}
+
+body[data-device="mobile"] .top-cluster:first-child {
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+body[data-device="mobile"] .brand-island {
+  flex: 0 0 auto;
+  min-height: 35px;
+  padding: 0 9px;
+  gap: 6px;
+  font-size: 11px;
+}
+
+body[data-device="mobile"] .comet-mark { font-size: 14px; }
+
+body[data-device="mobile"] .desktop-menu-bar {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+body[data-device="mobile"] .desktop-menu-bar::-webkit-scrollbar { display: none; }
+
+body[data-device="mobile"] .desktop-menu-trigger {
+  min-height: 34px;
+  padding: 0 6px;
+  font-size: 10px;
+}
+
+body[data-device="mobile"] .top-right-cluster {
+  flex: 0 0 auto;
+  margin-left: auto;
+  gap: 5px;
+}
+
+body[data-device="mobile"] #controlCentreButton,
+body[data-device="mobile"] #openSettings {
+  width: 35px;
+  min-width: 35px;
+  height: 35px;
+  min-height: 35px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+body[data-device="mobile"] #controlCentreButton > span:last-child { display: none; }
+
+body[data-device="mobile"] .desktop-shell {
+  display: block;
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  padding: calc(54px + env(safe-area-inset-top)) 7px calc(88px + env(safe-area-inset-bottom));
+}
+
+body[data-device="mobile"] .workspace {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border-radius: 23px;
+}
+
+body[data-device="mobile"] .widget-sidebar {
+  position: fixed;
+  z-index: 10020;
+  top: calc(55px + env(safe-area-inset-top));
+  left: max(8px, env(safe-area-inset-left));
+  bottom: calc(82px + env(safe-area-inset-bottom));
+  width: min(310px, calc(100vw - 24px));
+  max-height: none;
+  padding: 16px 13px;
+  border-radius: 24px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(calc(-100% - 18px));
+  box-shadow: 0 24px 65px rgba(0,0,0,.38);
+  transition: transform .25s ease, opacity .2s ease, visibility .2s ease;
+}
+
+body[data-device="mobile"].mobile-widgets-open .widget-sidebar {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+body[data-device="mobile"] .mobile-widgets-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  z-index: 10021;
+  top: calc(58px + env(safe-area-inset-top));
+  left: max(10px, env(safe-area-inset-left));
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgba(255,255,255,.36);
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(13,29,49,.46);
+  box-shadow: 0 8px 22px rgba(0,0,0,.18), inset 0 1px rgba(255,255,255,.28);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  backdrop-filter: blur(22px) saturate(175%);
+  font-size: 10px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+body[data-device="mobile"].mobile-widgets-open .mobile-widgets-trigger {
+  left: auto;
+  right: 16px;
+}
+
+body[data-device="mobile"] .sidebar-reopen-button { display: none !important; }
+
+body[data-device="mobile"] .welcome-block {
+  top: 27%;
+  width: min(92%, 520px);
+}
+
+body[data-device="mobile"] .welcome-block h1 {
+  font-size: clamp(48px, 14vw, 76px);
+}
+
+body[data-device="mobile"] .welcome-kicker {
+  font-size: 8px;
+  letter-spacing: .22em;
+}
+
+body[data-device="mobile"] .welcome-subtitle {
+  font-size: 9px;
+  letter-spacing: .22em;
+}
+
+body[data-device="mobile"] .day-label {
+  margin-top: 15px;
+  padding: 6px 16px;
+}
+
+body[data-device="mobile"] .desktop-icons {
+  inset: 6px 5px auto auto;
+  width: 74px;
+  height: auto;
+}
+
+body[data-device="mobile"] .desktop-icon {
+  position: relative;
+  top: auto !important;
+  right: auto !important;
+  width: 68px;
+  min-height: 70px;
+  margin: 0 0 5px auto;
+  padding: 5px 3px;
+  font-size: 9px;
+  touch-action: pan-y;
+}
+
+body[data-device="mobile"] .folder-icon svg { width: 39px; height: 34px; }
+body[data-device="mobile"] .bin-icon svg { width: 27px; height: 34px; }
+
+body[data-device="mobile"] .dock-area {
+  position: fixed;
+  z-index: 10010;
+  left: 50%;
+  bottom: max(8px, env(safe-area-inset-bottom));
+  width: calc(100vw - 12px);
+  max-width: 560px;
+  transform: translateX(-50%);
+}
+
+body[data-device="mobile"] .dock {
+  width: 100%;
+  min-height: 54px;
+  padding: 6px;
+  gap: 5px;
+  justify-content: space-between;
+  border-radius: 21px;
+}
+
+body[data-device="mobile"] .dock-apps { gap: 3px; }
+
+body[data-device="mobile"] .dock-area .dock .dock-app,
+body[data-device="mobile"] .dock-area .dock .dock-apps > .dock-app,
+body[data-device="mobile"] .dock-area .dock > #startMenuButton,
+body[data-device="mobile"] .dock-area .dock > #dockBinButton {
+  --dock-icon-size: clamp(30px, 10vw, 42px);
+  flex-basis: var(--dock-icon-size) !important;
+  width: var(--dock-icon-size) !important;
+  min-width: var(--dock-icon-size) !important;
+  max-width: var(--dock-icon-size) !important;
+  height: var(--dock-icon-size) !important;
+  min-height: var(--dock-icon-size) !important;
+  max-height: var(--dock-icon-size) !important;
+  border-radius: 11px;
+}
+
+body[data-device="mobile"] .dock .dock-app img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+}
+
+body[data-device="mobile"] .dock-divider {
+  height: 28px;
+  margin: 0 1px;
+}
+
+body[data-device="mobile"] .comet-search {
+  flex: 0 1 82px !important;
+  width: 82px !important;
+  min-width: 54px !important;
+  max-width: 82px !important;
+  height: 36px;
+  padding: 0 5px;
+  gap: 3px;
+}
+
+body[data-device="mobile"] .comet-search .search-star { display: none; }
+body[data-device="mobile"] .comet-search input {
+  min-width: 0;
+  font-size: 9px;
+}
+body[data-device="mobile"] .comet-search input::placeholder { content: "AI"; }
+body[data-device="mobile"] .comet-search button {
+  flex: 0 0 23px;
+  width: 23px;
+  height: 23px;
+  padding: 0;
+}
+
+body[data-device="mobile"] .app-window-backdrop {
+  z-index: 10040;
+  padding: max(7px, env(safe-area-inset-top)) 7px max(7px, env(safe-area-inset-bottom));
+  place-items: stretch;
+}
+
+body[data-device="mobile"] .app-window {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  border-radius: 22px;
+  translate: 0 0;
+}
+
+body[data-device="mobile"] .app-window-content {
+  max-height: calc(100% - 54px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+body[data-device="mobile"] .settings-modal {
+  width: 100%;
+  max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+body[data-device="mobile"] .modal-backdrop {
+  padding: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
+}
+
+body[data-device="mobile"] .desktop-menubar-dropdown {
+  position: fixed;
+  top: calc(48px + env(safe-area-inset-top));
+  left: 8px;
+  max-height: calc(100dvh - 70px);
+}
+
+body[data-device="mobile"] .control-centre {
+  top: calc(50px + env(safe-area-inset-top));
+  right: 8px;
+  width: min(310px, calc(100vw - 16px));
+}
+
+@media (max-width: 370px) {
+  body[data-device="mobile"] .dock-area .dock .dock-app,
+  body[data-device="mobile"] .dock-area .dock .dock-apps > .dock-app,
+  body[data-device="mobile"] .dock-area .dock > #startMenuButton,
+  body[data-device="mobile"] .dock-area .dock > #dockBinButton {
+    --dock-icon-size: 30px;
+  }
+  body[data-device="mobile"] .comet-search {
+    flex-basis: 55px !important;
+    width: 55px !important;
+    max-width: 55px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-device="mobile"] .widget-sidebar { transition: none !important; }
+}
+
+
+/* Keep the wallpaper renderer fitted to the real phone viewport. */
+body[data-device="mobile"] #wallpaperCanvas,
+body[data-device="mobile"] .vignette {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+  pointer-events: none !important;
+}
+
+body[data-device="mobile"] #wallpaperCanvas {
+  z-index: 0 !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+body[data-device="mobile"] .desktop-shell {
+  position: relative;
+  height: 100dvh;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+body[data-device="mobile"] .workspace {
+  position: relative;
+  min-height: 0;
+  background: transparent !important;
+}
+
+
+/* Mobile finishing pass: keep desktop CSS untouched. */
+html.wallpaper-renderer-fallback,
+html.wallpaper-renderer-fallback body {
+  background:
+    radial-gradient(ellipse at 18% 78%, rgba(22,164,174,.55), transparent 42%),
+    radial-gradient(ellipse at 82% 22%, rgba(89,83,181,.48), transparent 44%),
+    linear-gradient(145deg, #071629, #103e59 55%, #101b3b) !important;
+}
+html.wallpaper-renderer-fallback #wallpaperCanvas { display: none !important; }
+
+body[data-device="mobile"] .mobile-widgets-trigger {
+  position: fixed !important;
+  top: calc(58px + env(safe-area-inset-top)) !important;
+  left: auto !important;
+  right: max(10px, env(safe-area-inset-right)) !important;
+  z-index: 10030 !important;
+  min-height: 36px;
+  padding: 0 13px;
+  white-space: nowrap;
+}
+
+body[data-device="mobile"].mobile-widgets-open .mobile-widgets-trigger {
+  left: auto !important;
+  right: max(10px, env(safe-area-inset-right)) !important;
+}
+
+body[data-device="mobile"] .widget-sidebar {
+  z-index: 10029 !important;
+  top: calc(102px + env(safe-area-inset-top)) !important;
+  bottom: calc(82px + env(safe-area-inset-bottom)) !important;
+  max-height: calc(100dvh - 194px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+body[data-device="mobile"] .dock-area {
+  position: fixed !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: max(8px, env(safe-area-inset-bottom)) !important;
+  left: 50% !important;
+  width: calc(100vw - 16px) !important;
+  max-width: 560px !important;
+  transform: translate3d(-50%, 0, 0) !important;
+  z-index: 10020 !important;
+}
+
+body[data-device="mobile"] .dock {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  justify-content: space-between;
+}
+
+body[data-device="mobile"] .dock-apps {
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+body[data-device="mobile"] .comet-search {
+  flex: 0 1 82px !important;
+  min-width: 54px !important;
+  max-width: 82px !important;
+}
+
+body[data-device="mobile"] .dock,
+body[data-device="mobile"] .widget-sidebar,
+body[data-device="mobile"] .mobile-widgets-trigger,
+body[data-device="mobile"] .app-window,
+body[data-device="mobile"] .settings-modal {
+  -webkit-backdrop-filter: blur(12px) saturate(145%) !important;
+  backdrop-filter: blur(12px) saturate(145%) !important;
+}
+
+body[data-device="mobile"] .dock-app,
+body[data-device="mobile"] .widget-sidebar,
+body[data-device="mobile"] .app-window,
+body[data-device="mobile"] .settings-modal,
+body[data-device="mobile"] .mobile-widgets-trigger {
+  transition-duration: .16s !important;
+}
+
+@media (max-width: 390px) {
+  body[data-device="mobile"] .dock { gap: 3px !important; padding: 5px !important; }
+  body[data-device="mobile"] .dock-apps { gap: 2px !important; }
+  body[data-device="mobile"] .dock-area .dock .dock-app,
+  body[data-device="mobile"] .dock-area .dock .dock-apps > .dock-app,
+  body[data-device="mobile"] .dock-area .dock > #startMenuButton,
+  body[data-device="mobile"] .dock-area .dock > #dockBinButton {
+    --dock-icon-size: 34px;
+  }
+}
+
+
+
+
+/* Never let responsive display rules override native hidden overlays. */
+body[data-device="mobile"] .app-window-backdrop[hidden],
+body[data-device="mobile"] .modal-backdrop[hidden],
+body[data-device="mobile"] .settings-backdrop[hidden] {
+  display: none !important;
+}
+
+/* Wippix phone layout — final responsive pass */
+@media (max-width: 760px), (pointer: coarse) and (max-width: 1024px) {
+  html, body {
+    width: 100%;
+    min-width: 0;
+    min-height: 100%;
+    min-height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  body[data-device="mobile"] {
+    position: relative;
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    padding: 0;
+    touch-action: pan-y;
+  }
+
+  body[data-device="mobile"] #wallpaperCanvas,
+  body[data-device="mobile"] .vignette {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    height: 100dvh !important;
+    z-index: 0 !important;
+    pointer-events: none !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell {
+    position: fixed !important;
+    inset: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    box-sizing: border-box !important;
+    padding:
+      calc(101px + env(safe-area-inset-top))
+      max(8px, env(safe-area-inset-right))
+      calc(82px + env(safe-area-inset-bottom))
+      max(8px, env(safe-area-inset-left)) !important;
+    z-index: 2;
+  }
+
+  body[data-device="mobile"] .workspace {
+    position: relative !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    border-radius: 22px !important;
+    background: transparent !important;
+  }
+
+  /* Compact two-row header: brand/status above a scrollable menu strip. */
+  body[data-device="mobile"] .topbar {
+    position: fixed !important;
+    top: max(6px, env(safe-area-inset-top)) !important;
+    left: max(8px, env(safe-area-inset-left)) !important;
+    right: max(8px, env(safe-area-inset-right)) !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-rows: 38px 32px !important;
+    align-items: center !important;
+    gap: 4px 8px !important;
+    z-index: 10050 !important;
+    pointer-events: none;
+  }
+
+  body[data-device="mobile"] .top-cluster:first-child {
+    display: contents !important;
+  }
+
+  body[data-device="mobile"] .brand-island {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    justify-self: start !important;
+    min-height: 34px !important;
+    height: 34px !important;
+    padding: 0 11px !important;
+    gap: 7px !important;
+    font-size: 11px !important;
+    pointer-events: auto !important;
+  }
+
+  body[data-device="mobile"] .brand-island .comet-mark,
+  body[data-device="mobile"] .brand-island .comet-mark svg {
+    width: 15px !important;
+    height: 15px !important;
+    font-size: 15px !important;
+  }
+
+  body[data-device="mobile"] .desktop-menu-bar {
+    display: flex !important;
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    width: calc(100% - 92px) !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: 31px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scrollbar-width: none !important;
+    overscroll-behavior-x: contain;
+    pointer-events: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body[data-device="mobile"] .desktop-menu-bar::-webkit-scrollbar { display: none !important; }
+  body[data-device="mobile"] .desktop-menu-item { flex: 0 0 auto !important; }
+  body[data-device="mobile"] .desktop-menu-trigger {
+    min-height: 30px !important;
+    height: 30px !important;
+    padding: 0 9px !important;
+    font-size: 10px !important;
+    white-space: nowrap !important;
+  }
+
+  body[data-device="mobile"] .top-right-cluster {
+    display: flex !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    align-self: center !important;
+    gap: 5px !important;
+    margin: 0 !important;
+    pointer-events: auto !important;
+  }
+
+  body[data-device="mobile"] .date-island,
+  body[data-device="mobile"] .network-status-island { display: none !important; }
+
+  body[data-device="mobile"] #controlCentreButton,
+  body[data-device="mobile"] #openSettings {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+  }
+  body[data-device="mobile"] #controlCentreButton > span:last-child { display: none !important; }
+
+  body[data-device="mobile"] .mobile-widgets-trigger {
+    position: fixed !important;
+    top: calc(55px + env(safe-area-inset-top)) !important;
+    right: max(8px, env(safe-area-inset-right)) !important;
+    left: auto !important;
+    z-index: 10060 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 76px !important;
+    min-height: 30px !important;
+    padding: 0 10px !important;
+    border-radius: 999px !important;
+    font-size: 10px !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    touch-action: manipulation;
+  }
+
+  body[data-device="mobile"] .sidebar-reopen-button { display: none !important; }
+
+  /* The tray is a real touch panel, not a shrunken desktop sidebar. */
+  body[data-device="mobile"] .widget-sidebar {
+    position: fixed !important;
+    top: calc(94px + env(safe-area-inset-top)) !important;
+    left: max(8px, env(safe-area-inset-left)) !important;
+    right: max(8px, env(safe-area-inset-right)) !important;
+    bottom: calc(82px + env(safe-area-inset-bottom)) !important;
+    width: auto !important;
+    max-width: 420px !important;
+    max-height: none !important;
+    margin: 0 auto !important;
+    padding: 17px 15px 14px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    border-radius: 23px !important;
+    z-index: 10055 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translate3d(0, 12px, 0) scale(.985) !important;
+    transition: opacity .16s ease, transform .16s ease, visibility .16s ease !important;
+  }
+
+  body[data-device="mobile"].mobile-widgets-open .widget-sidebar {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translate3d(0, 0, 0) scale(1) !important;
+  }
+
+  body[data-device="mobile"] .sidebar-heading h2 { font-size: 22px !important; }
+  body[data-device="mobile"] .sidebar-hide-button {
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
+    touch-action: manipulation;
+  }
+  body[data-device="mobile"] .clock-widget {
+    display: grid !important;
+    grid-template-columns: 1fr auto !important;
+    align-items: center !important;
+    gap: 6px 12px !important;
+    padding: 12px !important;
+  }
+  body[data-device="mobile"] .analog-clock {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: 76px !important;
+    height: 76px !important;
+    margin: 0 !important;
+  }
+  body[data-device="mobile"] .digital-time {
+    grid-column: 1;
+    font-size: 27px !important;
+    text-align: left !important;
+  }
+  body[data-device="mobile"] .clock-meta { grid-column: 1; font-size: 10px !important; }
+  body[data-device="mobile"] .widget-list-heading {
+    align-items: flex-start !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+  }
+  body[data-device="mobile"] .tray-hint { font-size: 10px !important; }
+  body[data-device="mobile"] .widget-tray {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+    overflow: visible !important;
+  }
+  body[data-device="mobile"] .tray-card {
+    min-width: 0 !important;
+    min-height: 72px !important;
+    padding: 10px !important;
+    gap: 7px !important;
+    border-radius: 16px !important;
+    touch-action: manipulation;
+    cursor: pointer !important;
+  }
+  body[data-device="mobile"] .tray-card strong { font-size: 11px !important; }
+  body[data-device="mobile"] .tray-card small { font-size: 9px !important; }
+  body[data-device="mobile"] .tray-card .drag-grip { display: none !important; }
+  body[data-device="mobile"] .sidebar-footer { margin-top: auto !important; font-size: 10px !important; }
+
+  /* Desktop shortcuts remain visible and tappable without colliding with the dock. */
+  body[data-device="mobile"] .desktop-icons {
+    inset: 8px 7px auto auto !important;
+    width: 72px !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 3px !important;
+    z-index: 3 !important;
+  }
+  body[data-device="mobile"] .desktop-icon {
+    position: relative !important;
+    inset: auto !important;
+    width: 68px !important;
+    min-height: 67px !important;
+    margin: 0 !important;
+    padding: 4px 2px !important;
+    font-size: 9px !important;
+    touch-action: manipulation !important;
+  }
+  body[data-device="mobile"] .folder-icon svg { width: 37px !important; height: 32px !important; }
+  body[data-device="mobile"] .bin-icon svg { width: 25px !important; height: 32px !important; }
+
+  body[data-device="mobile"] .welcome-block {
+    top: 34% !important;
+    left: 50% !important;
+    width: min(88%, 420px) !important;
+    transform: translate(-50%, -20%) !important;
+  }
+  body[data-device="mobile"] .welcome-block h1 {
+    font-size: clamp(46px, 13vw, 68px) !important;
+    line-height: 1 !important;
+  }
+  body[data-device="mobile"] .welcome-kicker {
+    font-size: 8px !important;
+    letter-spacing: .16em !important;
+    line-height: 1.5 !important;
+  }
+  body[data-device="mobile"] .welcome-subtitle {
+    margin-top: 8px !important;
+    font-size: 9px !important;
+    letter-spacing: .28em !important;
+    line-height: 1.5 !important;
+  }
+  body[data-device="mobile"] .day-label {
+    margin-top: 12px !important;
+    padding: 6px 14px !important;
+    font-size: 9px !important;
+  }
+  body[data-device="mobile"] .placed-widgets {
+    inset: 0 !important;
+    pointer-events: none !important;
+  }
+  body[data-device="mobile"] .placed-widget {
+    width: min(205px, calc(100vw - 38px));
+    min-width: 176px !important;
+    min-height: 96px !important;
+    max-width: calc(100vw - 38px) !important;
+    padding: 12px !important;
+    pointer-events: auto !important;
+  }
+  body[data-device="mobile"] .placed-widget .widget-resize {
+    width: 27px;
+    height: 27px;
+    right: 5px;
+    bottom: 5px;
+  }
+  body[data-device="mobile"] .desktop-folder-icon .folder-icon {
+    width: 58px !important;
+    height: 54px !important;
+  }
+  body[data-device="mobile"] .desktop-folder-glyph { font-size: 32px; }
+
+  /* Dock: compact, centred, and sized to the actual viewport. */
+  body[data-device="mobile"] .dock-area {
+    position: fixed !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: max(7px, env(safe-area-inset-bottom)) !important;
+    left: 50% !important;
+    width: calc(100vw - 12px - env(safe-area-inset-left) - env(safe-area-inset-right)) !important;
+    max-width: 560px !important;
+    margin: 0 !important;
+    transform: translate3d(-50%, 0, 0) !important;
+    z-index: 10040 !important;
+  }
+  body[data-device="mobile"] .dock {
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 55px !important;
+    padding: 6px 7px !important;
+    gap: 4px !important;
+    border-radius: 19px !important;
+    overflow: visible !important;
+  }
+  body[data-device="mobile"] .dock-apps {
+    display: flex !important;
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    gap: clamp(1px, .8vw, 4px) !important;
+  }
+  body[data-device="mobile"] .dock-area .dock .dock-app,
+  body[data-device="mobile"] .dock-area .dock .dock-apps > .dock-app,
+  body[data-device="mobile"] .dock-area .dock > #startMenuButton,
+  body[data-device="mobile"] .dock-area .dock > #dockBinButton {
+    box-sizing: border-box !important;
+    flex: 0 0 clamp(29px, 8.4vw, 39px) !important;
+    width: clamp(29px, 8.4vw, 39px) !important;
+    min-width: clamp(29px, 8.4vw, 39px) !important;
+    max-width: clamp(29px, 8.4vw, 39px) !important;
+    height: clamp(29px, 8.4vw, 39px) !important;
+    min-height: clamp(29px, 8.4vw, 39px) !important;
+    max-height: clamp(29px, 8.4vw, 39px) !important;
+    padding: 0 !important;
+    border-radius: 10px !important;
+    transform: none !important;
+  }
+  body[data-device="mobile"] .dock .dock-app img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+  body[data-device="mobile"] .dock-divider {
+    flex: 0 0 1px !important;
+    height: 27px !important;
+    margin: 0 1px !important;
+  }
+  body[data-device="mobile"] .comet-search {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex: 0 1 70px !important;
+    width: 70px !important;
+    min-width: 48px !important;
+    max-width: 70px !important;
+    height: 35px !important;
+    min-height: 35px !important;
+    padding: 0 4px !important;
+    gap: 2px !important;
+    overflow: hidden !important;
+  }
+  body[data-device="mobile"] .comet-search .search-star { display: none !important; }
+  body[data-device="mobile"] .comet-search input {
+    display: block !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 2px !important;
+    font-size: 9px !important;
+  }
+  body[data-device="mobile"] .comet-search input::placeholder { color: rgba(255,255,255,.72) !important; }
+  body[data-device="mobile"] .comet-search button {
+    flex: 0 0 20px !important;
+    width: 20px !important;
+    min-width: 20px !important;
+    height: 22px !important;
+    padding: 0 !important;
+    font-size: 13px !important;
+  }
+
+  /* App windows and settings use the full usable phone area. */
+  body[data-device="mobile"] .app-window-backdrop {
+    position: fixed !important;
+    inset: 0 !important;
+    display: grid !important;
+    place-items: stretch !important;
+    padding:
+      max(5px, env(safe-area-inset-top))
+      max(5px, env(safe-area-inset-right))
+      max(5px, env(safe-area-inset-bottom))
+      max(5px, env(safe-area-inset-left)) !important;
+    z-index: 10100 !important;
+  }
+  body[data-device="mobile"] .app-window {
+    position: relative !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+    border-radius: 19px !important;
+    transform: none !important;
+    translate: none !important;
+  }
+  body[data-device="mobile"] .app-window-content {
+    min-height: 0 !important;
+    max-height: none !important;
+    height: calc(100% - 52px) !important;
+    overflow: auto !important;
+    overscroll-behavior: contain !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  body[data-device="mobile"] .settings-backdrop,
+  body[data-device="mobile"] .modal-backdrop {
+    padding:
+      max(7px, env(safe-area-inset-top))
+      7px
+      max(7px, env(safe-area-inset-bottom)) !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  body[data-device="mobile"] .settings-modal {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 520px !important;
+    max-height: calc(100dvh - 14px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+    margin: auto !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+  }
+
+  /* Menus stay inside the viewport and above the desktop surface. */
+  body[data-device="mobile"] .desktop-menubar-dropdown {
+    position: fixed !important;
+    top: calc(91px + env(safe-area-inset-top)) !important;
+    left: 8px !important;
+    max-width: calc(100vw - 16px) !important;
+    max-height: calc(100dvh - 112px) !important;
+    overflow-y: auto !important;
+    z-index: 10120 !important;
+  }
+  body[data-device="mobile"] .control-centre {
+    position: fixed !important;
+    top: calc(47px + env(safe-area-inset-top)) !important;
+    right: 7px !important;
+    width: min(310px, calc(100vw - 14px)) !important;
+    max-height: calc(100dvh - 60px) !important;
+    overflow-y: auto !important;
+    z-index: 10120 !important;
+  }
+
+  /* Touch devices should not pay for desktop hover/animation effects. */
+  body[data-device="mobile"] .dock-app:hover,
+  body[data-device="mobile"] .lock-widget:hover,
+  body[data-device="mobile"] .lock-account:hover,
+  body[data-device="mobile"] .lock-notification:hover,
+  body[data-device="mobile"] .lock-screen-footer button:hover {
+    transform: none !important;
+  }
+  body[data-device="mobile"] .lock-screen.is-visible .lock-screen-wallpaper,
+  body[data-device="mobile"] .lock-screen.is-visible .lock-time,
+  body[data-device="mobile"] .lock-screen.is-visible .lock-widget,
+  body[data-device="mobile"] .lock-screen.is-visible .lock-account,
+  body[data-device="mobile"] .lock-screen.is-visible .lock-notification,
+  body[data-device="mobile"] .lock-screen.is-visible .lock-screen-top {
+    animation: none !important;
+  }
+  body[data-device="mobile"] .dock,
+  body[data-device="mobile"] .widget-sidebar,
+  body[data-device="mobile"] .mobile-widgets-trigger,
+  body[data-device="mobile"] .app-window,
+  body[data-device="mobile"] .settings-modal,
+  body[data-device="mobile"] .lock-screen .liquid-surface {
+    -webkit-backdrop-filter: blur(10px) saturate(145%) !important;
+    backdrop-filter: blur(10px) saturate(145%) !important;
+  }
+}
+
+@media (max-width: 370px) {
+  body[data-device="mobile"] .dock-area { width: calc(100vw - 8px) !important; }
+  body[data-device="mobile"] .dock { gap: 2px !important; padding: 5px !important; }
+  body[data-device="mobile"] .dock-area .dock .dock-app,
+  body[data-device="mobile"] .dock-area .dock .dock-apps > .dock-app,
+  body[data-device="mobile"] .dock-area .dock > #startMenuButton,
+  body[data-device="mobile"] .dock-area .dock > #dockBinButton {
+    flex-basis: 28px !important;
+    width: 28px !important;
+    min-width: 28px !important;
+    max-width: 28px !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    max-height: 28px !important;
+  }
+  body[data-device="mobile"] .comet-search {
+    flex-basis: 48px !important;
+    width: 48px !important;
+    min-width: 44px !important;
+    max-width: 48px !important;
+  }
+}
+
+
+/* Final mobile dock spacing and stable Wippix AI collapse behaviour. */
+@media (max-width: 760px) {
+  body[data-device="mobile"] .desktop-shell .dock {
+    column-gap: clamp(4px, 1.5vw, 7px) !important;
+    justify-content: space-between !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock-apps {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    gap: clamp(4px, 1.4vw, 6px) !important;
+    width: auto !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock-area .dock .dock-app,
+  body[data-device="mobile"] .desktop-shell .dock-area .dock .dock-apps > .dock-app,
+  body[data-device="mobile"] .desktop-shell .dock-area .dock > #startMenuButton,
+  body[data-device="mobile"] .desktop-shell .dock-area .dock > #dockBinButton {
+    box-sizing: border-box !important;
+    flex: 0 0 clamp(29px, 9vw, 36px) !important;
+    width: clamp(29px, 9vw, 36px) !important;
+    min-width: clamp(29px, 9vw, 36px) !important;
+    max-width: clamp(29px, 9vw, 36px) !important;
+    height: clamp(29px, 9vw, 36px) !important;
+    min-height: clamp(29px, 9vw, 36px) !important;
+    max-height: clamp(29px, 9vw, 36px) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock .dock-divider {
+    flex: 0 0 1px !important;
+    width: 1px !important;
+    margin: 0 1px !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock .comet-search {
+    flex: 0 1 62px !important;
+    width: 62px !important;
+    min-width: 48px !important;
+    max-width: 66px !important;
+    margin: 0 !important;
+  }
+
+  /* Collapsing Wippix AI must not resize or animate the rest of the dock. */
+  body[data-device="mobile"] .desktop-shell .dock-area:has(.comet-search.comet-collapsed) {
+    width: calc(100vw - 12px - env(safe-area-inset-left) - env(safe-area-inset-right)) !important;
+    max-width: 560px !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock-area:has(.comet-search.comet-collapsed) .dock {
+    display: flex !important;
+    width: 100% !important;
+    min-height: 55px !important;
+    max-width: 100% !important;
+    gap: clamp(4px, 1.5vw, 7px) !important;
+    padding: 6px 7px !important;
+    justify-content: space-between !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock-area:has(.comet-search.comet-collapsed) .dock-apps {
+    flex: 0 0 auto !important;
+    gap: clamp(4px, 1.4vw, 6px) !important;
+    opacity: 1 !important;
+    width: auto !important;
+    overflow: visible !important;
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock-area:has(.comet-search.comet-collapsed) .dock .dock-app,
+  body[data-device="mobile"] .desktop-shell .dock-area:has(.comet-search.comet-collapsed) .dock .dock-apps > .dock-app,
+  body[data-device="mobile"] .desktop-shell .dock-area:has(.comet-search.comet-collapsed) .dock > #startMenuButton,
+  body[data-device="mobile"] .desktop-shell .dock-area:has(.comet-search.comet-collapsed) .dock > #dockBinButton {
+    flex: 0 0 clamp(29px, 9vw, 36px) !important;
+    width: clamp(29px, 9vw, 36px) !important;
+    min-width: clamp(29px, 9vw, 36px) !important;
+    max-width: clamp(29px, 9vw, 36px) !important;
+    height: clamp(29px, 9vw, 36px) !important;
+    min-height: clamp(29px, 9vw, 36px) !important;
+    max-height: clamp(29px, 9vw, 36px) !important;
+    opacity: 1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock-area:has(.comet-search.comet-collapsed) .dock .comet-search,
+  body[data-device="mobile"] .desktop-shell .dock-area:has(.comet-search.comet-collapsed) .comet-search.comet-collapsed {
+    flex: 0 0 42px !important;
+    width: 42px !important;
+    min-width: 42px !important;
+    max-width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+@media (max-width: 370px) {
+  body[data-device="mobile"] .desktop-shell .dock-apps {
+    gap: 4px !important;
+  }
+  body[data-device="mobile"] .desktop-shell .dock {
+    column-gap: 4px !important;
+    padding-inline: 5px !important;
+  }
+}
+
+
+/* Mobile dock layout: stable icon grid and a reserved Wippix AI slot. */
+@media (max-width: 760px) {
+  body[data-device="mobile"] .desktop-shell .dock-area {
+    position: fixed !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: max(8px, env(safe-area-inset-bottom)) !important;
+    left: 50% !important;
+    width: calc(100vw - 16px - env(safe-area-inset-left) - env(safe-area-inset-right)) !important;
+    max-width: 560px !important;
+    margin: 0 !important;
+    transform: translate3d(-50%, 0, 0) !important;
+    z-index: 10040 !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock {
+    box-sizing: border-box !important;
+    display: grid !important;
+    grid-auto-flow: column !important;
+    grid-template-columns: max-content max-content 1px max-content minmax(74px, 90px) !important;
+    grid-template-rows: minmax(40px, auto) !important;
+    align-items: center !important;
+    justify-content: center !important;
+    justify-items: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 56px !important;
+    height: auto !important;
+    padding: 7px !important;
+    column-gap: clamp(4px, 1.3vw, 6px) !important;
+    row-gap: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock > .dock-apps {
+    grid-column: 1 !important;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: clamp(4px, 1.3vw, 6px) !important;
+    width: max-content !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock-area .dock .dock-app,
+  body[data-device="mobile"] .desktop-shell .dock-area .dock .dock-apps > .dock-app,
+  body[data-device="mobile"] .desktop-shell .dock-area .dock > #startMenuButton,
+  body[data-device="mobile"] .desktop-shell .dock-area .dock > #dockBinButton {
+    box-sizing: border-box !important;
+    display: grid !important;
+    place-items: center !important;
+    flex: 0 0 clamp(28px, 8.5vw, 36px) !important;
+    width: clamp(28px, 8.5vw, 36px) !important;
+    min-width: clamp(28px, 8.5vw, 36px) !important;
+    max-width: clamp(28px, 8.5vw, 36px) !important;
+    height: clamp(28px, 8.5vw, 36px) !important;
+    min-height: clamp(28px, 8.5vw, 36px) !important;
+    max-height: clamp(28px, 8.5vw, 36px) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+    touch-action: manipulation !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock > #startMenuButton {
+    grid-column: 2 !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock > .dock-divider {
+    grid-column: 3 !important;
+    display: block !important;
+    width: 1px !important;
+    min-width: 1px !important;
+    height: 27px !important;
+    margin: 0 !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock > #dockBinButton {
+    grid-column: 4 !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock .dock-app img,
+  body[data-device="mobile"] .desktop-shell .dock .dock-app svg {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    pointer-events: none;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock > .comet-search {
+    grid-column: 5 !important;
+    justify-self: stretch !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    margin: 0 !important;
+    padding: 0 4px !important;
+    gap: 2px !important;
+    overflow: hidden !important;
+    border-radius: 999px !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock .comet-search .search-star {
+    display: none !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock .comet-search input {
+    display: block !important;
+    flex: 1 1 auto !important;
+    width: 1px !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    padding: 0 2px !important;
+    font-size: 8px !important;
+    line-height: 1 !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock .comet-search > button {
+    box-sizing: border-box !important;
+    display: grid !important;
+    flex: 0 0 18px !important;
+    place-items: center !important;
+    width: 18px !important;
+    min-width: 18px !important;
+    max-width: 18px !important;
+    height: 22px !important;
+    min-height: 22px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    font-size: 11px !important;
+    line-height: 1 !important;
+    touch-action: manipulation !important;
+  }
+
+  /* Keep the AI grid slot the same width when its visible pill is minimised.
+     This prevents the six launch icons from jumping or bunching together. */
+  body[data-device="mobile"] .desktop-shell .dock .comet-search.comet-collapsed {
+    grid-column: 5 !important;
+    justify-self: center !important;
+    flex: 0 0 38px !important;
+    width: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    overflow: hidden !important;
+    border-radius: 13px !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock .comet-search.comet-collapsed input,
+  body[data-device="mobile"] .desktop-shell .dock .comet-search.comet-collapsed .search-star,
+  body[data-device="mobile"] .desktop-shell .dock .comet-search.comet-collapsed > button[type="submit"] {
+    display: none !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock .comet-search.comet-collapsed > #collapseCometButton {
+    display: grid !important;
+    flex: 0 0 28px !important;
+    width: 28px !important;
+    min-width: 28px !important;
+    max-width: 28px !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    margin: 0 !important;
+    font-size: 16px !important;
+    border-radius: 9px !important;
+  }
+}
+
+@media (max-width: 370px) {
+  body[data-device="mobile"] .desktop-shell .dock {
+    grid-template-columns: max-content max-content 1px max-content minmax(68px, 76px) !important;
+    column-gap: 4px !important;
+    padding-inline: 5px !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock > .comet-search {
+    height: 34px !important;
+    min-height: 34px !important;
+  }
+}
+
+
+/* Preserve the grid layout even when the legacy collapsed-state selector matches. */
+@media (max-width: 760px) {
+  body[data-device="mobile"] .desktop-shell .dock-area:has(.comet-search.comet-collapsed) .dock {
+    display: grid !important;
+    grid-auto-flow: column !important;
+    grid-template-columns: max-content max-content 1px max-content minmax(74px, 90px) !important;
+    grid-template-rows: minmax(40px, auto) !important;
+    align-items: center !important;
+    justify-content: center !important;
+    justify-items: center !important;
+    column-gap: clamp(4px, 1.3vw, 6px) !important;
+    row-gap: 0 !important;
+    padding: 7px !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock-area:has(.comet-search.comet-collapsed) .dock .comet-search.comet-collapsed {
+    grid-column: 5 !important;
+    justify-self: center !important;
+    flex: 0 0 42px !important;
+    width: 42px !important;
+    min-width: 42px !important;
+    max-width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    max-height: 42px !important;
+  }
+}
+
+
+/* Let the mobile dock shrink and grow with the Wippix AI pill. */
+@media (max-width: 760px) {
+  body[data-device="mobile"] .desktop-shell .dock-area {
+    width: max-content !important;
+    max-width: calc(100vw - 16px - env(safe-area-inset-left) - env(safe-area-inset-right)) !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock {
+    width: max-content !important;
+    max-width: 100% !important;
+    grid-template-columns: max-content max-content 1px max-content max-content !important;
+    justify-content: center !important;
+    transition: width .2s ease, min-width .2s ease;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock > .comet-search {
+    flex: 0 0 clamp(72px, 22vw, 88px) !important;
+    width: clamp(72px, 22vw, 88px) !important;
+    min-width: clamp(72px, 22vw, 88px) !important;
+    max-width: clamp(72px, 22vw, 88px) !important;
+    justify-self: stretch !important;
+    transition: width .2s ease, min-width .2s ease, flex-basis .2s ease, border-radius .2s ease !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock > .comet-search.comet-collapsed {
+    flex: 0 0 38px !important;
+    width: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    justify-self: center !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+  }
+
+  /* The collapsed-state override must use content-sized tracks too. */
+  body[data-device="mobile"] .desktop-shell .dock-area:has(.comet-search.comet-collapsed) .dock {
+    width: max-content !important;
+    max-width: 100% !important;
+    grid-template-columns: max-content max-content 1px max-content max-content !important;
+    justify-content: center !important;
+  }
+}
+
+
+
+/* Final mobile dock motion and centring: animate the AI track, keep the dock centred. */
+@media (max-width: 760px) {
+  body[data-device="mobile"] .desktop-shell .dock-area {
+    position: fixed !important;
+    top: auto !important;
+    right: 0 !important;
+    bottom: max(8px, env(safe-area-inset-bottom)) !important;
+    left: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: none !important;
+    padding-left: max(8px, env(safe-area-inset-left)) !important;
+    padding-right: max(8px, env(safe-area-inset-right)) !important;
+    margin: 0 !important;
+    transform: none !important;
+    z-index: 10040 !important;
+    pointer-events: none !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock {
+    display: grid !important;
+    grid-auto-flow: column !important;
+    grid-template-columns: max-content max-content 1px max-content clamp(72px, 22vw, 88px) !important;
+    grid-template-rows: minmax(40px, auto) !important;
+    align-items: center !important;
+    justify-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    width: max-content !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 7px !important;
+    column-gap: clamp(4px, 1.3vw, 6px) !important;
+    row-gap: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+    animation: none !important;
+    pointer-events: auto !important;
+    transition:
+      grid-template-columns .28s cubic-bezier(.22,.75,.25,1),
+      column-gap .28s cubic-bezier(.22,.75,.25,1),
+      padding .28s cubic-bezier(.22,.75,.25,1),
+      border-radius .28s ease !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock > .dock-apps {
+    grid-column: 1 !important;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: clamp(4px, 1.3vw, 6px) !important;
+    width: max-content !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock > #startMenuButton { grid-column: 2 !important; }
+  body[data-device="mobile"] .desktop-shell .dock > .dock-divider {
+    grid-column: 3 !important;
+    display: block !important;
+    width: 1px !important;
+    min-width: 1px !important;
+    height: 27px !important;
+    margin: 0 !important;
+  }
+  body[data-device="mobile"] .desktop-shell .dock > #dockBinButton { grid-column: 4 !important; }
+
+  body[data-device="mobile"] .desktop-shell .dock-area .dock .dock-app,
+  body[data-device="mobile"] .desktop-shell .dock-area .dock .dock-apps > .dock-app,
+  body[data-device="mobile"] .desktop-shell .dock-area .dock > #startMenuButton,
+  body[data-device="mobile"] .desktop-shell .dock-area .dock > #dockBinButton {
+    box-sizing: border-box !important;
+    display: grid !important;
+    place-items: center !important;
+    flex: 0 0 clamp(28px, 8.5vw, 36px) !important;
+    width: clamp(28px, 8.5vw, 36px) !important;
+    min-width: clamp(28px, 8.5vw, 36px) !important;
+    max-width: clamp(28px, 8.5vw, 36px) !important;
+    height: clamp(28px, 8.5vw, 36px) !important;
+    min-height: clamp(28px, 8.5vw, 36px) !important;
+    max-height: clamp(28px, 8.5vw, 36px) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+    touch-action: manipulation !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock .dock-app img,
+  body[data-device="mobile"] .desktop-shell .dock .dock-app svg {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    pointer-events: none;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock > .comet-search {
+    grid-column: 5 !important;
+    justify-self: stretch !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    margin: 0 !important;
+    padding: 0 4px !important;
+    gap: 2px !important;
+    overflow: hidden !important;
+    border-radius: 999px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition:
+      width .28s cubic-bezier(.22,.75,.25,1),
+      height .28s cubic-bezier(.22,.75,.25,1),
+      border-radius .28s ease,
+      padding .28s ease !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock .comet-search .search-star { display: none !important; }
+
+  body[data-device="mobile"] .desktop-shell .dock .comet-search input {
+    display: block !important;
+    flex: 1 1 auto !important;
+    width: 1px !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    padding: 0 2px !important;
+    font-size: 8px !important;
+    line-height: 1 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: opacity .14s ease, flex-basis .24s ease, padding .24s ease !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock .comet-search > button {
+    box-sizing: border-box !important;
+    display: grid !important;
+    flex: 0 0 18px !important;
+    place-items: center !important;
+    width: 18px !important;
+    min-width: 18px !important;
+    max-width: 18px !important;
+    height: 22px !important;
+    min-height: 22px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    font-size: 11px !important;
+    line-height: 1 !important;
+    touch-action: manipulation !important;
+    transition: opacity .14s ease, transform .22s ease, width .22s ease !important;
+  }
+
+  /* Only the final grid track contracts, so the six launch icons remain still.
+     The whole dock remains centred by the full-width flex dock-area above. */
+  body[data-device="mobile"] .desktop-shell .dock-area:has(.comet-search.comet-collapsed) .dock {
+    grid-template-columns: max-content max-content 1px max-content 38px !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock .comet-search.comet-collapsed {
+    justify-self: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    border-radius: 13px !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock .comet-search.comet-collapsed input {
+    display: block !important;
+    flex: 0 0 0 !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock .comet-search.comet-collapsed > button[type="submit"] {
+    display: grid !important;
+    flex: 0 0 0 !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: 0 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock .comet-search.comet-collapsed > #collapseCometButton {
+    display: grid !important;
+    flex: 0 0 28px !important;
+    width: 28px !important;
+    min-width: 28px !important;
+    max-width: 28px !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    margin: 0 auto !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: rotate(180deg) scale(1.02) !important;
+    font-size: 16px !important;
+    border-radius: 9px !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock #collapseCometButton {
+    transition: transform .24s cubic-bezier(.22,.75,.25,1), background .18s ease !important;
+  }
+}
+
+@media (max-width: 370px) {
+  body[data-device="mobile"] .desktop-shell .dock {
+    grid-template-columns: max-content max-content 1px max-content clamp(68px, 21vw, 76px) !important;
+    column-gap: 4px !important;
+    padding-inline: 5px !important;
+  }
+
+  body[data-device="mobile"] .desktop-shell .dock-area:has(.comet-search.comet-collapsed) .dock {
+    grid-template-columns: max-content max-content 1px max-content 36px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-device="mobile"] .desktop-shell .dock,
+  body[data-device="mobile"] .desktop-shell .dock .comet-search,
+  body[data-device="mobile"] .desktop-shell .dock #collapseCometButton {
+    transition: none !important;
+  }
+}
+body.reduce-motion[data-device="mobile"] .desktop-shell .dock,
+body.reduce-motion[data-device="mobile"] .desktop-shell .dock .comet-search,
+body.reduce-motion[data-device="mobile"] .desktop-shell .dock #collapseCometButton {
+  transition: none !important;
+}
+
+
+/* Final specificity guard for the older collapsed-pill sizing rules. */
+@media (max-width: 760px) {
+  body[data-device="mobile"] .desktop-shell .dock-area:has(.comet-search.comet-collapsed) .dock > .comet-search.comet-collapsed {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    justify-self: stretch !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
+@media (max-width: 370px) {
+  body[data-device="mobile"] .desktop-shell .dock-area:has(.comet-search.comet-collapsed) .dock > .comet-search.comet-collapsed {
+    height: 36px !important;
+    min-height: 36px !important;
+    max-height: 36px !important;
+  }
+}
+
+/* Pass 1: mobile desktop shortcuts use the phone's vertical stack.
+   Clear desktop coordinates restored from local storage so they cannot
+   push shortcuts outside the narrow mobile icon rail. */
+body[data-device="mobile"] .desktop-icons .desktop-icon {
+  left: auto !important;
+}
+
+/* Reopening the phone widget drawer must clear the desktop-only collapsed
+   sidebar state, which otherwise leaves the drawer at zero width. */
+
+/* Compact AI mode must override the full-width phone dock sizing above.
+   Hide every launcher except the AI pill and centre the compact dock. */
+body[data-device="mobile"] .dock-area:has(.comet-search.comet-collapsed) {
+  width: 94px !important;
+  max-width: 94px !important;
+}
+body[data-device="mobile"] .dock-area:has(.comet-search.comet-collapsed) .dock {
+  min-height: 58px !important;
+  padding: 6px !important;
+  gap: 0 !important;
+  justify-content: center !important;
+}
+body[data-device="mobile"] .dock-area:has(.comet-search.comet-collapsed) .dock-apps,
+body[data-device="mobile"] .dock-area:has(.comet-search.comet-collapsed) .dock-divider,
+body[data-device="mobile"] .dock-area:has(.comet-search.comet-collapsed) #startMenuButton,
+body[data-device="mobile"] .dock-area:has(.comet-search.comet-collapsed) #dockBinButton {
+  flex: 0 0 0 !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  max-width: 0 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 0 !important;
+  transform: scale(.55) translateY(8px);
+  pointer-events: none !important;
+  overflow: hidden !important;
+}
+body[data-device="mobile"] .dock-area:has(.comet-search.comet-collapsed) .comet-search.comet-collapsed {
+  flex: 0 0 42px !important;
+  width: 42px !important;
+  min-width: 42px !important;
+  max-width: 42px !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  max-height: 42px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
