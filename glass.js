@@ -827,8 +827,26 @@
         background:transparent !important;
         scrollbar-color:rgba(225,240,255,.5) rgba(7,18,32,.22);
       }
-      #appWindowBackdrop .app-window.is-maximized {
-        width:100% !important;height:100% !important;max-height:none !important;
+      #appWindowBackdrop.is-maximized,
+      #appWindowBackdrop:has(.app-window.is-maximized) {
+        z-index:10050 !important;
+        padding:0 !important;
+        place-items:stretch !important;
+      }
+      #appWindowBackdrop .app-window.is-maximized,
+      #appWindowBackdrop .app-window.comet-liquid-window.is-maximized {
+        position:relative !important;
+        inset:auto !important;
+        width:100% !important;
+        height:100% !important;
+        min-width:0 !important;
+        min-height:0 !important;
+        max-width:none !important;
+        max-height:none !important;
+        margin:0 !important;
+        border-radius:0 !important;
+        translate:none !important;
+        transform:none !important;
       }
       #appWindowBackdrop .notes-area,
       #appWindowBackdrop .browser-form input {

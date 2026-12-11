@@ -109,11 +109,20 @@
     button.addEventListener("click",()=>panel.hidden=!panel.hidden);
     panel.addEventListener("click",e=>{
       const action=e.target.closest("[data-snap]")?.dataset.snap;if(!action)return;
-      const win=$(".app-window");if(!win)return;
-      win.classList.remove("is-snapped","is-maximized");
-      if(action==="left"||action==="right"){win.classList.add("is-snapped");win.style.left=action==="left"?"2%":"52%";win.style.top="12%";win.style.width="46%";win.style.height="76%";}
-      if(action==="full"){win.classList.add("is-maximized");win.style.cssText="";}
-      if(action==="restore"){win.style.cssText="";win.classList.remove("is-maximized","is-snapped");}
+      const win=$(".app-window"), backdrop=$("#appWindowBackdrop");if(!win)return;
+      if(action==="full"){
+        if(typeof window.WippixSetWindowMaximized==="function") window.WippixSetWindowMaximized(true);
+        else { win.classList.remove("is-snapped"); win.classList.add("is-maximized"); backdrop?.classList.add("is-maximized"); }
+      } else if(action==="restore"){
+        if(typeof window.WippixSetWindowMaximized==="function") window.WippixSetWindowMaximized(false);
+        else { win.classList.remove("is-maximized","is-snapped"); backdrop?.classList.remove("is-maximized"); }
+      } else if(action==="left"||action==="right"){
+        if(typeof window.WippixSetWindowMaximized==="function") window.WippixSetWindowMaximized(false, true);
+        win.classList.remove("is-maximized"); backdrop?.classList.remove("is-maximized");
+        win.classList.add("is-snapped"); win.dataset.snap=action;
+        win.style.removeProperty("--window-drag-x"); win.style.removeProperty("--window-drag-y");
+        win.style.removeProperty("left"); win.style.removeProperty("top"); win.style.removeProperty("width"); win.style.removeProperty("height");
+      }
       panel.hidden=true;
     });
     document.addEventListener("pointerdown",e=>{if(!panel.hidden&&!panel.contains(e.target)&&!button.contains(e.target))panel.hidden=true;});

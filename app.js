@@ -968,8 +968,21 @@ function setWindowOrigin(sourceElement) {
 
 function playWindowArrival(sourceElement) {
   playUISound("pop");
-  appWindow.classList.remove("is-closing", "is-minimizing", "is-opening", "is-origin-opening", "is-maximized");
+  appWindow.classList.remove("is-closing", "is-minimizing", "is-opening", "is-origin-opening", "is-maximized", "is-snapped");
   appBackdrop.classList.remove("is-closing", "is-minimizing", "is-maximized");
+  delete appWindow.dataset.snap;
+  delete appWindow.dataset.snapPreview;
+  appWindow.style.removeProperty("left");
+  appWindow.style.removeProperty("top");
+  appWindow.style.removeProperty("width");
+  appWindow.style.removeProperty("height");
+  appWindow.style.removeProperty("--window-snap");
+  const maxBtn = $(".window-lights .window-maximize");
+  if (maxBtn) {
+    maxBtn.title = "Full screen";
+    maxBtn.setAttribute("aria-label", "Toggle full screen");
+    maxBtn.setAttribute("aria-pressed", "false");
+  }
   appBackdrop.hidden = false;
   void appBackdrop.offsetWidth;
   window.dispatchEvent(new Event("comet:glass-refresh"));
@@ -1727,13 +1740,50 @@ document.addEventListener("keydown", event => {
 });
 
 
+function setAppWindowMaximized(maximized, silent = false) {
+  const next = Boolean(maximized);
+  appWindow.classList.remove("is-snapped", "is-origin-opening", "is-opening");
+  delete appWindow.dataset.snap;
+  delete appWindow.dataset.snapPreview;
+  appWindow.style.removeProperty("left");
+  appWindow.style.removeProperty("top");
+  appWindow.style.removeProperty("width");
+  appWindow.style.removeProperty("height");
+  appWindow.style.removeProperty("--window-snap");
+  appWindow.style.setProperty("--window-drag-x", "0px");
+  appWindow.style.setProperty("--window-drag-y", "0px");
+
+  appWindow.classList.toggle("is-maximized", next);
+  appBackdrop.classList.toggle("is-maximized", next);
+
+  const maxBtn = $(".window-lights .window-maximize");
+  if (maxBtn) {
+    maxBtn.title = next ? "Restore window" : "Full screen";
+    maxBtn.setAttribute("aria-label", next ? "Restore window" : "Toggle full screen");
+    maxBtn.setAttribute("aria-pressed", String(next));
+  }
+
+  if (!silent) playUISound(next ? "open" : "close");
+  requestAnimationFrame(() => window.dispatchEvent(new CustomEvent("comet:glass-refresh", { detail: { surface: appWindow } })));
+  window.setTimeout(() => window.dispatchEvent(new CustomEvent("comet:glass-refresh", { detail: { surface: appWindow } })), 440);
+  return next;
+}
+window.WippixSetWindowMaximized = setAppWindowMaximized;
+
 function dismissAppWindow(mode = "close") {
   if (appBackdrop.hidden || appWindowBusy) return;
   appWindowBusy = true;
 
   // Remove fullscreen before measuring the window's flight back to its icon.
-  appWindow.classList.remove("is-maximized", "is-origin-opening", "is-opening", "is-closing", "is-minimizing");
+  appWindow.classList.remove("is-maximized", "is-snapped", "is-origin-opening", "is-opening", "is-closing", "is-minimizing");
   appBackdrop.classList.remove("is-maximized", "is-closing", "is-minimizing");
+  delete appWindow.dataset.snap;
+  delete appWindow.dataset.snapPreview;
+  appWindow.style.removeProperty("left");
+  appWindow.style.removeProperty("top");
+  appWindow.style.removeProperty("width");
+  appWindow.style.removeProperty("height");
+  appWindow.style.removeProperty("--window-snap");
   void appWindow.offsetWidth;
 
   if (mode === "minimize") {
@@ -1766,17 +1816,105 @@ function dismissAppWindow(mode = "close") {
 $(".window-lights").addEventListener("click", event => {
   const control = event.target.closest("[data-window-action]");
   if (!control) return;
+  event.stopPropagation();
   const action = control.dataset.windowAction;
   if (action === "close") dismissAppWindow("close");
   if (action === "minimize") dismissAppWindow("minimize");
   if (action === "maximize") {
-    const maximized = appWindow.classList.toggle("is-maximized");
-    playUISound(maximized ? "open" : "close");
-    appBackdrop.classList.toggle("is-maximized", maximized);
-    control.title = maximized ? "Restore window" : "Full screen";
-    control.setAttribute("aria-label", maximized ? "Restore window" : "Toggle full screen");
+    setAppWindowMaximized(!appWindow.classList.contains("is-maximized"));
   }
 });
+
+// Top-left Wippix desktop window addon (replaces Windows' native 3 right-aligned buttons)
+(() => {
+  const shellControls = document.getElementById("wippixShellControls");
+  if (!shellControls) return;
+  const getTauriWindow = () => {
+    try {
+      return window.__TAURI__?.window?.getCurrentWindow?.() || null;
+    } catch {
+      return null;
+    }
+  };
+  const toggleShellFullscreen = async () => {
+    const tauriWin = getTauriWindow();
+    if (tauriWin) {
+      try {
+        const isFs = typeof tauriWin.isFullscreen === "function" ? await tauriWin.isFullscreen() : false;
+        if (typeof tauriWin.setFullscreen === "function") {
+          await tauriWin.setFullscreen(!isFs);
+          document.body.classList.toggle("wippix-shell-fullscreen", !isFs);
+          return;
+        }
+        if (typeof tauriWin.toggleMaximize === "function") {
+          await tauriWin.toggleMaximize();
+          return;
+        }
+      } catch {}
+    }
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+        document.body.classList.remove("wippix-shell-fullscreen");
+      } else if (document.documentElement.requestFullscreen) {
+        await document.documentElement.requestFullscreen();
+        document.body.classList.add("wippix-shell-fullscreen");
+      }
+    } catch {
+      showToast("Press F11 to toggle full screen.");
+    }
+  };
+
+  shellControls.addEventListener("click", async event => {
+    const control = event.target.closest("[data-shell-action]");
+    if (!control) return;
+    event.stopPropagation();
+    const action = control.dataset.shellAction;
+    const tauriWin = getTauriWindow();
+    if (action === "close") {
+      playUISound("close");
+      if (tauriWin && typeof tauriWin.close === "function") {
+        try { await tauriWin.close(); return; } catch {}
+      }
+      if (!appBackdrop.hidden) {
+        dismissAppWindow("close");
+      } else if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      } else {
+        openLockScreen();
+      }
+    } else if (action === "minimize") {
+      playUISound("close");
+      if (tauriWin && typeof tauriWin.minimize === "function") {
+        try { await tauriWin.minimize(); return; } catch {}
+      }
+      if (!appBackdrop.hidden) {
+        dismissAppWindow("minimize");
+      } else {
+        $("#hideWidgetsButton")?.click();
+      }
+    } else if (action === "maximize") {
+      playUISound("open");
+      await toggleShellFullscreen();
+    }
+  });
+
+  document.addEventListener("fullscreenchange", () => {
+    const isFs = Boolean(document.fullscreenElement);
+    document.body.classList.toggle("wippix-shell-fullscreen", isFs);
+    const maxBtn = shellControls.querySelector('[data-shell-action="maximize"]');
+    if (maxBtn) {
+      maxBtn.title = isFs ? "Exit full screen" : "Full screen";
+      maxBtn.setAttribute("aria-pressed", String(isFs));
+    }
+  });
+
+  const topbar = document.querySelector(".topbar");
+  topbar?.addEventListener("dblclick", event => {
+    if (event.target.closest("button, a, input, select, .desktop-menu-bar, .top-island")) return;
+    toggleShellFullscreen();
+  });
+})();
 
 appBackdrop.addEventListener("click", event => {
   if (event.target === appBackdrop) dismissAppWindow("close");

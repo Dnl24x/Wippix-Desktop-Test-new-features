@@ -223,13 +223,13 @@
 #lockScreen.wippix-lock-screen-051 .lock-date {
   display: block !important;
   margin: 0 0 clamp(2px, .7vh, 8px) !important;
-  color: rgba(255, 255, 255, .94) !important;
+  color: rgba(255, 255, 255, .96) !important;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Manrope", sans-serif !important;
   font-size: clamp(16px, 1.45vw, 21px) !important;
   font-weight: 600 !important;
   letter-spacing: -.012em !important;
   line-height: 1.25 !important;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, .28), 0 1px 2px rgba(0, 0, 0, .18) !important;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .34), 0 1px 2px rgba(0, 0, 0, .22) !important;
 }
 
 /* Glitch-free Apple macOS Liquid Glass Clock Typography */
@@ -625,20 +625,20 @@
   min-width: 0 !important;
   margin: 0 !important;
   padding: 12px 14px !important;
-  border: 1px solid rgba(255, 255, 255, .30) !important;
+  border: 1px solid rgba(255, 255, 255, .34) !important;
   border-radius: 20px !important;
   color: #fff !important;
   cursor: inherit !important;
   overflow: hidden !important;
   background:
-    linear-gradient(155deg, rgba(255, 255, 255, .17) 0%, rgba(255, 255, 255, .05) 54%, rgba(175, 214, 255, .10) 100%),
-    rgba(13, 25, 45, .64) !important;
+    linear-gradient(155deg, rgba(255, 255, 255, .21) 0%, rgba(255, 255, 255, .06) 54%, rgba(175, 214, 255, .12) 100%),
+    rgba(13, 26, 48, .72) !important;
   box-shadow:
-    0 12px 28px rgba(2, 10, 24, .32),
-    inset 0 1px 0 rgba(255, 255, 255, .48),
+    0 14px 32px rgba(2, 10, 24, .34),
+    inset 0 1px 0 rgba(255, 255, 255, .54),
     inset 0 -1px 0 rgba(0, 0, 0, .18) !important;
-  -webkit-backdrop-filter: blur(var(--lock-glass-blur, 26px)) saturate(185%) !important;
-  backdrop-filter: blur(var(--lock-glass-blur, 26px)) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(var(--lock-glass-blur, 26px)) saturate(190%) !important;
+  backdrop-filter: blur(var(--lock-glass-blur, 26px)) saturate(190%) !important;
   transform-origin: center top !important;
   transition: transform .28s cubic-bezier(.2, .85, .25, 1), margin .28s cubic-bezier(.2, .85, .25, 1), opacity .24s ease, border-color .2s ease !important;
 }
@@ -665,9 +665,11 @@
   z-index: 2 !important;
   margin-top: -57px !important;
   transform: translate3d(0, 0, 0) scale(.945) !important;
-  background: rgba(14, 27, 48, .56) !important;
-  border-color: rgba(255, 255, 255, .24) !important;
-  opacity: .94 !important;
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .04)),
+    rgba(16, 30, 54, .70) !important;
+  border-color: rgba(255, 255, 255, .26) !important;
+  opacity: .96 !important;
   pointer-events: none !important;
 }
 
@@ -675,9 +677,11 @@
   z-index: 1 !important;
   margin-top: -58px !important;
   transform: translate3d(0, 0, 0) scale(.89) !important;
-  background: rgba(14, 27, 48, .44) !important;
-  border-color: rgba(255, 255, 255, .18) !important;
-  opacity: .82 !important;
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .03)),
+    rgba(16, 30, 54, .56) !important;
+  border-color: rgba(255, 255, 255, .20) !important;
+  opacity: .88 !important;
   pointer-events: none !important;
 }
 
@@ -1020,19 +1024,21 @@
   padding: 0 !important;
   border-radius: 50% !important;
   overflow: hidden !important;
-  color: rgba(255, 255, 255, .76) !important;
-  border: 1px solid rgba(255, 255, 255, .28) !important;
-  background: rgba(14, 26, 46, .34) !important;
+  color: rgba(255, 255, 255, .58) !important;
+  border: 1px solid rgba(255, 255, 255, .24) !important;
+  background: rgba(14, 26, 46, .38) !important;
+  box-shadow: 0 8px 20px rgba(2, 10, 24, .22), inset 0 1px 0 rgba(255, 255, 255, .28) !important;
   cursor: pointer !important;
-  transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease !important;
+  transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease !important;
 }
 
 #lockScreen.wippix-lock-screen-051 .lock-status-toggle.active {
   color: #ffffff !important;
-  border-color: rgba(255, 255, 255, .54) !important;
+  border-color: rgba(255, 255, 255, .58) !important;
   background:
-    linear-gradient(155deg, rgba(255, 255, 255, .30), rgba(255, 255, 255, .10)),
-    rgba(255, 255, 255, .14) !important;
+    linear-gradient(155deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, .11)),
+    rgba(72, 148, 255, .26) !important;
+  box-shadow: 0 10px 24px rgba(2, 10, 24, .26), inset 0 1px 0 rgba(255, 255, 255, .62) !important;
 }
 
 #lockScreen.wippix-lock-screen-051 .lock-status-toggle svg,
